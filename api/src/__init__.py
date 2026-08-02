@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-version = "v0.1"
+from src.auth.routes import auth_router
+from src.config import config
+
+version = config.VERSION
 
 @asynccontextmanager
 async def life_span(app:FastAPI):
@@ -13,3 +16,5 @@ async def life_span(app:FastAPI):
     print("server stopped")
 
 app = FastAPI(title="Neuron",description="A notetaking application that helps ypu remember better",version=version,lifespan=life_span)
+
+app.include_router(auth_router,prefix="/api/{version}/auth",tags=['auth'])

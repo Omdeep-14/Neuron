@@ -20,8 +20,8 @@ class User(SQLModel,table=True):
 
     )
     username: str
-    email: str
-    password_hash: str =Field(exclude=True)
+    email: str = Field(unique=True,nullable=False)
+    password: str =Field(exclude=True)
     created_at: datetime = Field(
         default_factory= lambda: datetime.now(timezone.utc),
         sa_column= Column(
