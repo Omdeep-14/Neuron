@@ -11,7 +11,7 @@ from src.db.models import User
 from src import config as cg
 from sqlmodel import SQLModel
 
-database_url = cg.config.DATABASE_URL
+database_url = cg.DATABASE_URL
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
